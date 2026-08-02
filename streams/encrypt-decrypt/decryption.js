@@ -1,7 +1,7 @@
 import { Transform } from 'node:stream';
 import { open, readFile, writeFile } from 'node:fs/promises';
 
-class Encrypt extends Transform {
+class Decrypt extends Transform {
   _transform(chunk, encoding, callback) {
     for (let i = 0; i < chunk.length; i++) {
       chunk[i] -= 1;
@@ -19,7 +19,7 @@ class Encrypt extends Transform {
 
   const readStream = readFileHandle.createReadStream();
   const writeStream = writeFileHandle.createWriteStream();
-  const encrypt = new Encrypt();
+  const decrypt = new Decrypt();
 
-  readStream.pipe(encrypt).pipe(writeStream);
+  readStream.pipe(decrypt).pipe(writeStream);
 })();
