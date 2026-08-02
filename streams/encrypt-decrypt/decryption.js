@@ -9,7 +9,7 @@ class Decrypt extends Transform {
         chunk[i] = 0xFF;
       }
     }
-    this.push(chunk);
+    callback(null, chunk);
   }
 }
 
